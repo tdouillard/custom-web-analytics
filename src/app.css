@@ -1,5 +1,15 @@
 /* Layout glue on top of Pebble: the dashboard grids, the chart, the filter bar and the Sites card. Tokens only; mobile first. */
 
+/* ---------- shell: Stats has no nav bar, so the header and the page span the full width at every size ---------- */
+.pb-app.stats-shell {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: "top" "main";
+}
+.stats-shell > hub-app-header {
+  grid-area: top;
+}
+
 /* ---------- gate screens ---------- */
 .stats-gate {
   display: grid;
