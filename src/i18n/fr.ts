@@ -1,0 +1,93 @@
+import type { MessageKey } from "./en";
+
+export const fr: Record<MessageKey, string> = {
+  "header.signIn": "Se connecter",
+  "header.signOut": "Se déconnecter",
+  "header.account": "Compte",
+  "header.openHub": "Ouvrir le Hub",
+  "header.language": "Langue",
+  "header.theme": "Thème",
+  "header.light": "Clair",
+  "header.dark": "Sombre",
+  "header.menu": "Menu",
+  "header.signedInAs": "Connecté en tant que",
+  "header.notSignedIn": "Non connecté",
+
+  "gate.unconfigured.title": "Non configuré",
+  "gate.unconfigured.text":
+    "Renseignez SUPABASE_URL et SUPABASE_PUBLISHABLE_KEY (voir .env.example), puis recompilez l'application. Le tableau de bord ne peut pas charger de données sans elles.",
+  "gate.signedOut.title": "Connectez-vous pour voir vos statistiques",
+  "gate.signedOut.text": "Le tableau de bord est réservé aux personnes qui gèrent les sites suivis.",
+  "gate.signedOut.button": "Se connecter avec le Hub",
+  "gate.noAccess.title": "Accès refusé",
+  "gate.noAccess.text": "{app} est réservé aux personnes invitées. Demandez à un administrateur de vous donner accès.",
+  "gate.noAccess.back": "Retour au Hub",
+
+  "view.title": "Trafic",
+  "view.sub": "Pages vues et visiteurs, sans cookie ni donnée personnelle.",
+
+  "filter.site": "Site",
+  "filter.period": "Période",
+  "filter.refresh": "Actualiser",
+  "range.24h": "24 h",
+  "range.7d": "7 j",
+  "range.30d": "30 j",
+  "range.90d": "90 j",
+
+  "state.loading": "Chargement des statistiques…",
+  "state.error": "Les statistiques n'ont pas pu être chargées.",
+  "state.retry": "Réessayer",
+  "state.noRows": "Aucune donnée sur cette période.",
+  "error.action": "Cela n'a pas fonctionné : {message}",
+
+  "kpi.views": "Pages vues",
+  "kpi.visitors": "Visiteurs",
+  "kpi.visitorsHint": "uniques par jour",
+  "kpi.perVisitor": "Pages vues par visiteur",
+  "kpi.topPage": "Page la plus vue",
+  "kpi.none": "—",
+
+  "chart.title": "Pages vues dans le temps",
+  "chart.views": "Pages vues",
+  "chart.visitors": "Visiteurs",
+  "chart.tooltip": "{date} : {views} pages vues, {visitors} visiteurs",
+
+  "breakdown.pages": "Pages",
+  "breakdown.referrers": "Provenances",
+  "breakdown.browsers": "Navigateurs",
+  "breakdown.os": "Systèmes d'exploitation",
+  "breakdown.devices": "Appareils",
+  "breakdown.langs": "Langues",
+  "breakdown.timezones": "Fuseaux horaires",
+  "row.direct": "Direct ou inconnue",
+  "row.unknown": "Inconnu",
+  "device.phone": "Téléphone",
+  "device.tablet": "Tablette",
+  "device.desktop": "Ordinateur",
+
+  "sitesEmpty.admin.title": "Aucun site pour l'instant",
+  "sitesEmpty.admin.text":
+    "Ajoutez un site dans la carte Sites ci-dessous, puis collez son extrait dans les pages à suivre.",
+  "sitesEmpty.member.text": "Aucun site n'est suivi pour l'instant. Demandez à un administrateur d'en ajouter un.",
+
+  "sites.title": "Sites",
+  "sites.none": "Aucun site pour l'instant.",
+  "sites.edit": "Modifier",
+  "sites.delete": "Supprimer",
+  "sites.deleteConfirm": "Supprimer le site {id} et toutes ses visites ? Action irréversible.",
+  "sites.deleted": "Site supprimé.",
+  "sites.saved": "Site enregistré.",
+  "sites.id": "Identifiant",
+  "sites.name": "Nom",
+  "sites.origins": "Origines autorisées, séparées par des virgules",
+  "sites.originsHint": "Par exemple https://example.com, https://www.example.com",
+  "sites.save": "Enregistrer le site",
+  "sites.snippet": "Extrait pour {id}",
+  "sites.snippetNote":
+    "Collez-le dans les pages du site. La Content-Security-Policy de l'hôte doit autoriser script-src https://stats.tdouillard.fr et connect-src https://*.supabase.co.",
+  "sites.problem.id":
+    "Utilisez 1 à {max} lettres minuscules, chiffres, - ou _, commençant par une lettre ou un chiffre.",
+  "sites.problem.name": "Saisissez un nom de {max} caractères au maximum.",
+  "sites.problem.originsEmpty": "Saisissez au moins une origine.",
+  "sites.problem.originsInvalid": "Chaque origine doit être https://hôte, sans chemin : {list}",
+};

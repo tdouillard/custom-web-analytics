@@ -1,0 +1,37 @@
+{
+  "name": "custom-web-analytics",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Privacy-friendly page-view analytics for the tdouillard.fr apps: a tiny tracker script and a sign-in-only dashboard.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "test": "vitest run --coverage",
+    "test:ci": "vitest run --coverage --reporter=default --reporter=junit --outputFile.junit=junit.xml",
+    "db:apply": "node scripts/db-apply.js",
+    "fn:deploy": "node scripts/fn-deploy.js",
+    "sites:sync": "node scripts/sites-sync.js"
+  },
+  "dependencies": {
+    "hub": "github:tdouillard/hub#semver:^0.3.0",
+    "shared-style-lib": "github:tdouillard/shared-style-lib#semver:^0.5.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.14.0",
+    "@types/node": "^22.9.0",
+    "@vitest/coverage-v8": "^2.1.4",
+    "eslint": "^9.14.0",
+    "globals": "^15.12.0",
+    "jsdom": "^25.0.1",
+    "prettier": "^3.3.3",
+    "typescript": "^5.6.3",
+    "typescript-eslint": "^8.14.0",
+    "vite": "^5.4.10",
+    "vitest": "^2.1.4"
+  }
+}

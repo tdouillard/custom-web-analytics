@@ -1,0 +1,41 @@
+name: functions
+
+# Deploys the Edge Function `hit` (supabase/functions/hit) when a merge lands on dev and touches the function or its
+# config, or manually. No pull_request trigger: pull requests and forks can never reach the access token (same as db.yml).
+# The function is deployed with --no-verify-jwt: browsers send hits without a token. Origins are checked in the database.
+on:
+  push:
+    branches: [dev]
+    paths:
+      - supabase/functions/**
+      - supabase/config.toml
+      - .github/workflows/functions.yml
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: functions
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    # Holds SUPABASE_ACCESS_TOKEN and SUPABASE_PROJECT_REF, like the db job. Restrict it to dev in repository settings.
+    environment: core-db
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1
+        with:
+          version: latest
+      - name: Deploy the hit function
+        run: supabase functions deploy hit --project-ref "$SUPABASE_PROJECT_REF" --no-verify-jwt --use-api
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}

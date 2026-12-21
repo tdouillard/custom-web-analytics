@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+junit.xml
+.env
+.env.local
+.env.deploy
+.env.*.local
+*.log
+.DS_Store
+supabase/.temp/
+mockups/

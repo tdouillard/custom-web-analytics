@@ -1,0 +1,3 @@
+# The hit endpoint is public: anonymous visitors of the tracked sites have no JWT to send.
+[functions.hit]
+verify_jwt = false
