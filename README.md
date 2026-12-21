@@ -5,7 +5,7 @@
 [![coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Ftdouillard%2Fcustom-web-analytics%2Fbadges%2Fcoverage.json)](https://github.com/tdouillard/custom-web-analytics/actions/workflows/ci.yml)
 [![CI](https://github.com/tdouillard/custom-web-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/tdouillard/custom-web-analytics/actions/workflows/ci.yml)
 
-<!-- hub: kind=app icon=chart en="Privacy-friendly visit stats for the apps" fr="Statistiques de visite respectueuses de la vie privée" de="Datenschutzfreundliche Besuchsstatistiken" -->
+<!-- hub: kind=app icon=grid en="Privacy-friendly visit stats for the apps" fr="Statistiques de visite respectueuses de la vie privée" de="Datenschutzfreundliche Besuchsstatistiken" -->
 
 Privacy-friendly page-view statistics for the tdouillard.fr apps: a tiny tracker script and a dashboard that only members
 of the Hub `stats` app can open (app id `stats`).

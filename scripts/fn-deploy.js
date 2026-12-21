@@ -1,5 +1,5 @@
 // Deploys the Edge Function `hit` (supabase/functions/hit) with the Supabase CLI, through the Management API.
-// Usage: npm run fn:deploy -- [--dry-run]
+// Usage: npm run fn:deploy -- [--dry-run] [--yes]
 import { spawnSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import { loadRepoEnv, requireEnv } from "./env.js";
@@ -25,7 +25,9 @@ async function main(argv) {
   }
   requireEnv(["SUPABASE_PROJECT_REF", "SUPABASE_ACCESS_TOKEN"]);
   console.log(`Deploying function ${FUNCTION_NAME} to project ${maskRef(ref)}...`);
-  const args = [...CLI.slice(1), ...deployArgs(ref)];
+  // Pass --yes through: the Supabase CLI asks for confirmation before changing a hosted project.
+  const passthrough = argv.filter((arg) => arg === "--yes");
+  const args = [...CLI.slice(1), ...deployArgs(ref), ...passthrough];
   // On Windows npx is a .cmd shim, so it needs a shell. The token travels in the environment, never in the command line.
   const result =
     process.platform === "win32"
