@@ -5,7 +5,7 @@ import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { loadEnvFile, parseEnv, requireEnv } from "../../scripts/env.js";
 import { maskRef } from "../../scripts/supabase-api.js";
-import { sitesFromRegistry, sitesSql, sqlString } from "../../scripts/sites-sync.js";
+import { sitesFromHubRegistry, sitesFromRegistry, sitesSql, sqlString } from "../../scripts/sites-sync.js";
 
 describe("parseEnv", () => {
   it("reads KEY=VALUE pairs and skips blank lines and comments", () => {
@@ -77,8 +77,9 @@ describe("sitesFromRegistry", () => {
     ],
   };
 
-  it("keeps apps with an oauth or hub block, builds production origins, and skips platform, hub and stats", () => {
+  it("keeps the hub and apps with an oauth or hub block, builds production origins, skips platform and stats", () => {
     expect(sitesFromRegistry(registry)).toEqual([
+      { id: "hub", name: "Hub", origins: ["https://hub.example.test"] },
       { id: "alpha", name: "Alpha", origins: ["https://alpha.example.test"] },
       { id: "beta", name: "Beta", origins: ["https://beta.example.test"] },
       { id: "gamma", name: "Gamma", origins: ["https://gamma.example.org"] },
@@ -87,6 +88,27 @@ describe("sitesFromRegistry", () => {
 
   it("rejects a registry without an apps array", () => {
     expect(() => sitesFromRegistry({ baseDomain: "example.test" })).toThrowError("apps.json has no apps array");
+  });
+});
+
+describe("sitesFromHubRegistry", () => {
+  it("keeps projects with an https url, using its origin and English name", () => {
+    const hubRegistry = {
+      projects: [
+        { id: "tetris", name: { en: "Tetris" }, url: "https://owner.github.io/tetris-js/" },
+        { id: "plain", name: "Plain", url: "https://plain.example.test/play" },
+        { id: "nourl", name: { en: "No URL" } },
+        { id: "insecure", name: "Insecure", url: "http://insecure.example.test/" },
+      ],
+    };
+    expect(sitesFromHubRegistry(hubRegistry)).toEqual([
+      { id: "tetris", name: "Tetris", origins: ["https://owner.github.io"] },
+      { id: "plain", name: "Plain", origins: ["https://plain.example.test"] },
+    ]);
+  });
+
+  it("returns nothing without a projects array", () => {
+    expect(sitesFromHubRegistry({})).toEqual([]);
   });
 });
 

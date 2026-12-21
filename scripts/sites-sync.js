@@ -1,5 +1,6 @@
-// Registers the platform apps as tracked sites in stats.sites (id, name, allowed origins), from infra/apps.json.
-// Usage: npm run sites:sync -- [--dry-run] [--apps <path to apps.json>]
+// Registers the tracked sites in stats.sites (id, name, allowed origins): the platform apps from infra/apps.json and
+// the Hub's projects that have a website, from hub/apps.json.
+// Usage: npm run sites:sync -- [--dry-run] [--apps <infra apps.json>] [--hub-apps <hub apps.json>]
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -7,8 +8,11 @@ import { loadRepoEnv, ROOT } from "./env.js";
 import { runQuery } from "./supabase-api.js";
 
 const DEFAULT_APPS = path.resolve(ROOT, "..", "infra", "apps.json");
-/* Registry ids that never get a site: the platform admin and the Hub (no page views of their own to count). */
-const NON_TRACKED_IDS = ["platform", "hub"];
+const DEFAULT_HUB_APPS = path.resolve(ROOT, "..", "hub", "apps.json");
+/* Registry ids that never get a site: the platform admin has no pages of its own. */
+const NON_TRACKED_IDS = ["platform"];
+/* The Hub has no OAuth client nor Hub entry of its own, but it is a website people visit. */
+const HUB_ID = "hub";
 /* This app's own id: the dashboard is not tracked. */
 const SELF_ID = "stats";
 const SCHEME = "https://";
@@ -17,11 +21,25 @@ const SCHEME = "https://";
 export function sitesFromRegistry(registry) {
   if (!Array.isArray(registry.apps)) throw new Error("apps.json has no apps array");
   return registry.apps
-    .filter((app) => !NON_TRACKED_IDS.includes(app.id) && app.id !== SELF_ID && (app.oauth || app.hub))
+    .filter(
+      (app) => !NON_TRACKED_IDS.includes(app.id) && app.id !== SELF_ID && (app.oauth || app.hub || app.id === HUB_ID),
+    )
     .map((app) => ({
       id: app.id,
       name: app.name ?? app.id,
       origins: [`${SCHEME}${app.domain ?? `${app.id}.${registry.baseDomain}`}`],
+    }));
+}
+
+/* One site per Hub project with a live URL. Projects on GitHub Pages share the origin https://<owner>.github.io. */
+export function sitesFromHubRegistry(hubRegistry) {
+  if (!Array.isArray(hubRegistry.projects)) return [];
+  return hubRegistry.projects
+    .filter((project) => typeof project.url === "string" && project.url.startsWith(SCHEME))
+    .map((project) => ({
+      id: project.id,
+      name: (typeof project.name === "object" ? project.name.en : project.name) ?? project.id,
+      origins: [new URL(project.url).origin],
     }));
 }
 
@@ -54,7 +72,11 @@ async function main(argv) {
   loadRepoEnv();
   const dryRun = argv.includes("--dry-run");
   const appsPath = flagValue(argv, "--apps") ?? DEFAULT_APPS;
-  const sites = sitesFromRegistry(JSON.parse(readFileSync(appsPath, "utf8")));
+  const hubAppsPath = flagValue(argv, "--hub-apps") ?? DEFAULT_HUB_APPS;
+  const sites = [
+    ...sitesFromRegistry(JSON.parse(readFileSync(appsPath, "utf8"))),
+    ...sitesFromHubRegistry(JSON.parse(readFileSync(hubAppsPath, "utf8"))),
+  ];
   const sql = sitesSql(sites);
 
   if (sites.length === 0) {
