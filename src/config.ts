@@ -34,16 +34,40 @@ export const SITE_NAME_MAX = 80;
 /* The tracker the other apps load, and the CSP they need (shown in the snippet note). */
 export const TRACKER_URL = "https://stats.tdouillard.fr/s.js";
 
-export const CHART = {
+/* The site picker's "All sites" entry: the overview. Site ids cannot contain "*" (SITE_ID_PATTERN), so it never clashes. */
+export const ALL_SITES = "*";
+/* The overview shows only the totals and the series of each site: it asks stats.summary for no breakdown rows. */
+export const OVERVIEW_TOP = 0;
+
+export interface ChartLayout {
+  width: number;
+  height: number;
+  pad: { left: number; right: number; top: number; bottom: number };
+  /* Share of a bar slot the bar fills; the rest is the gap between bars. */
+  barFill: number;
+  /* At most this many x labels; the chart labels every N-th bucket to stay within it. */
+  maxLabels: number;
+  /* Radius of the visitors' dots, in viewBox units. */
+  dotRadius: number;
+  /* Distance of the x labels from the bottom edge, and of the y label from the left edge. */
+  labelGap: number;
+}
+
+export const CHART: ChartLayout = {
   width: 800,
   height: 240,
   pad: { left: 84, right: 16, top: 16, bottom: 44 },
-  /* Share of a bar slot the bar fills; the rest is the gap between bars. */
   barFill: 0.7,
-  /* At most this many x labels; the chart labels every N-th bucket to stay within it. */
   maxLabels: 6,
-  /* Radius of the visitors' dots, in viewBox units. */
   dotRadius: 3,
-  /* Distance of the x labels from the bottom edge, and of the y label from the left edge. */
   labelGap: 8,
-} as const;
+};
+
+/* The small chart of each site card on the overview: same viewBox width (same text size), taller, fewer labels. */
+export const CHART_MINI: ChartLayout = {
+  ...CHART,
+  height: 340,
+  pad: { left: 64, right: 16, top: 16, bottom: 48 },
+  maxLabels: 3,
+  dotRadius: 5,
+};

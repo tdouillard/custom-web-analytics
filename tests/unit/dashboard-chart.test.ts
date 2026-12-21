@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { CHART } from "../../src/config";
+import { CHART, CHART_MINI } from "../../src/config";
 import { barChart, type ChartOptions } from "../../src/dashboard/chart";
 import type { SeriesPoint } from "../../src/dashboard/api";
 
@@ -39,6 +39,12 @@ describe("barChart", () => {
     const heights = Array.from(svg.querySelectorAll("rect.stats-bar")).map((bar) => Number(bar.getAttribute("height")));
     expect(heights[2]).toBeGreaterThan(heights[0] ?? 0);
     expect(heights[1]).toBe(0);
+  });
+
+  it("takes the sizes of the given layout", () => {
+    const svg = barChart(points, options({ layout: CHART_MINI }));
+    expect(svg.getAttribute("viewBox")).toBe(`0 0 ${CHART_MINI.width} ${CHART_MINI.height}`);
+    expect(svg.querySelector("circle")?.getAttribute("r")).toBe(String(CHART_MINI.dotRadius));
   });
 
   it("draws one dot per point for the visitors and a line through them", () => {

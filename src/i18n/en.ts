@@ -26,6 +26,7 @@ export const en = {
   "view.sub": "Page views and visitors, with no cookies and no personal data.",
 
   "filter.site": "Site",
+  "filter.allSites": "All sites",
   "filter.period": "Period",
   "filter.refresh": "Refresh",
   "range.24h": "24h",
@@ -50,6 +51,16 @@ export const en = {
   "chart.views": "Views",
   "chart.visitors": "Visitors",
   "chart.tooltip": "{date}: {views} views, {visitors} visitors",
+
+  "overview.title": "Sites",
+  "overview.views": "Views, all sites",
+  "overview.visitors": "Visitors, all sites",
+  "overview.visitorsHint": "unique per day and site",
+  "overview.sites": "Sites",
+  "overview.topSite": "Most viewed site",
+  "overview.cardMeta": "{views} views · {visitors} visitors",
+  "overview.open": "Open the stats of {name}",
+  "overview.chart": "{name}: views over time",
 
   "breakdown.pages": "Pages",
   "breakdown.referrers": "Referrers",

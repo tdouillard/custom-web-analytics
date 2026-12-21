@@ -1,5 +1,5 @@
 /* The filter bar: the site, the period (a segmented control) and a refresh button. */
-import { RANGES, type RangeId } from "../config";
+import { ALL_SITES, RANGES, type RangeId } from "../config";
 import { h } from "../dom";
 import { t, type MessageKey } from "../i18n";
 import type { Site } from "./api";
@@ -54,6 +54,7 @@ export function filtersBar(handlers: FilterHandlers): Filters {
     setSites(sites, selected) {
       el.hidden = sites.length === 0;
       select.replaceChildren(
+        h("option", { value: ALL_SITES, selected: selected === ALL_SITES }, t("filter.allSites")),
         ...sites.map((s) => h("option", { value: s.id, selected: s.id === selected }, s.name || s.id)),
       );
       select.value = selected;

@@ -200,6 +200,49 @@
   border-radius: 4px;
 }
 
+/* ---------- overview: one card per site (in .stats-grid), each a button that opens the site ---------- */
+.stats-overview {
+  display: grid;
+  gap: var(--pb-s3);
+  min-width: 0;
+}
+.stats-overview__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pb-s2);
+}
+.stats-site-card {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  min-height: var(--pb-tap);
+  padding: 0;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.stats-site-card:hover .stats-site-card__name {
+  color: var(--pb-accent);
+}
+.stats-site-card__head {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.stats-site-card__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.stats-site-card__chart {
+  display: block;
+  padding: var(--pb-s3) var(--pb-s4) var(--pb-s4);
+}
+
 /* ---------- admin: Sites card ---------- */
 .stats-dashboard > .stats-sites {
   margin-top: var(--pb-s5);

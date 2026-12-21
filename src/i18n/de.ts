@@ -28,6 +28,7 @@ export const de: Record<MessageKey, string> = {
   "view.sub": "Seitenaufrufe und Besucher, ohne Cookies und ohne personenbezogene Daten.",
 
   "filter.site": "Website",
+  "filter.allSites": "Alle Websites",
   "filter.period": "Zeitraum",
   "filter.refresh": "Aktualisieren",
   "range.24h": "24 h",
@@ -52,6 +53,16 @@ export const de: Record<MessageKey, string> = {
   "chart.views": "Aufrufe",
   "chart.visitors": "Besucher",
   "chart.tooltip": "{date}: {views} Aufrufe, {visitors} Besucher",
+
+  "overview.title": "Websites",
+  "overview.views": "Aufrufe, alle Websites",
+  "overview.visitors": "Besucher, alle Websites",
+  "overview.visitorsHint": "eindeutig pro Tag und Website",
+  "overview.sites": "Websites",
+  "overview.topSite": "Meistbesuchte Website",
+  "overview.cardMeta": "{views} Aufrufe · {visitors} Besucher",
+  "overview.open": "Statistiken von {name} öffnen",
+  "overview.chart": "{name}: Aufrufe im Zeitverlauf",
 
   "breakdown.pages": "Seiten",
   "breakdown.referrers": "Herkunft",
