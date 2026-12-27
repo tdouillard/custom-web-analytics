@@ -17,6 +17,7 @@ import "./app.css";
 import { gateOf } from "./gate";
 import { h } from "./dom";
 import { noAccessElement, signedOutCard, unconfiguredCard } from "./gate-view";
+import { setupFooter } from "./footer";
 import { onHeaderAuth, setupHeader } from "./header";
 import { language, setLanguage } from "./i18n";
 import { mountDashboard } from "./dashboard/dashboard";
@@ -38,6 +39,7 @@ function gateScreen(node: HTMLElement): void {
 /* Draws the screen the gate allows. Called at boot and whenever the language changes (the labels are translated). */
 function render(): void {
   setupHeader(auth);
+  setupFooter();
   switch (gateOf(auth, isSupabaseConfigured)) {
     case "unconfigured":
       gateScreen(unconfiguredCard());

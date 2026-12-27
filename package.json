@@ -1,6 +1,6 @@
 {
   "name": "custom-web-analytics",
-  "version": "0.1.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "description": "Privacy-friendly page-view analytics for the tdouillard.fr apps: a tiny tracker script and a sign-in-only dashboard.",

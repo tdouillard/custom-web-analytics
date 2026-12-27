@@ -22,6 +22,8 @@ export const en = {
   "gate.noAccess.text": "{app} is for invited people only. Ask an administrator to give you access.",
   "gate.noAccess.back": "Back to the Hub",
 
+  "footer.version": "Version {version}",
+
   "view.title": "Traffic",
   "view.sub": "Page views and visitors, with no cookies and no personal data.",
 
