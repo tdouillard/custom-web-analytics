@@ -13,6 +13,8 @@ import "shared-style-lib/pebble/src/css/appbar.css";
 import "shared-style-lib/pebble/src/css/settings.css";
 import "shared-style-lib/pebble/src/css/feedback.css";
 import "shared-style-lib/pebble/src/css/control.css";
+// The Hub kit's changelog panel (<hub-changelog>, the version line).
+import "hub/kit/elements/changelog.css";
 import "./app.css";
 import { gateOf } from "./gate";
 import { h } from "./dom";

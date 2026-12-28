@@ -23,8 +23,6 @@ export const fr: Record<MessageKey, string> = {
   "gate.noAccess.text": "{app} est réservé aux personnes invitées. Demandez à un administrateur de vous donner accès.",
   "gate.noAccess.back": "Retour au Hub",
 
-  "footer.version": "Version {version}",
-
   "view.title": "Trafic",
   "view.sub": "Pages vues et visiteurs, sans cookie ni donnée personnelle.",
 

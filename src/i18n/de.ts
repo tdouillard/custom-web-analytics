@@ -24,8 +24,6 @@ export const de: Record<MessageKey, string> = {
     "{app} ist nur für eingeladene Personen. Bitten Sie eine Administratorin oder einen Administrator um Zugang.",
   "gate.noAccess.back": "Zurück zum Hub",
 
-  "footer.version": "Version {version}",
-
   "view.title": "Zugriffe",
   "view.sub": "Seitenaufrufe und Besucher, ohne Cookies und ohne personenbezogene Daten.",
 

@@ -6,6 +6,16 @@ in `package.json` and `package-lock.json`; the app shows it at the bottom of eve
 
 Versions before 0.4.0 were numbered afterwards from the commit history: the app said 0.1.0 until then.
 
+## 0.5.0 - 2026-12-28
+
+### Minor Changes
+
+- The version opens a What's new panel with the changes of each version.
+
+### Patch Changes
+
+- With several tabs open, renewing the session in one no longer signs the others out, and signing out ends the session on this device only.
+
 ## 0.4.0 - 2026-12-27
 
 ### Minor Changes
