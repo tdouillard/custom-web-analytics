@@ -17,6 +17,7 @@
 ## Rules
 
 - Every change users can notice adds a version at the top of [CHANGELOG.md](CHANGELOG.md) (feature = minor, fix = patch; docs, CI and internal changes need none), set in `package.json` and `package-lock.json` in the same PR. CI checks it.
+- Each new entry is also translated in `CHANGELOG.fr.md` and `CHANGELOG.de.md` in the same commit: the same version, date and sections, and the same number of items in each section. CI checks it.
 - Privacy first: no IP address, cookie or visitor id is stored, and no field is added without a review (see _Privacy_ in
   [AGENTS.md](AGENTS.md) and the README). DNT and GPC stay respected.
 - The tracker (`tracker/s.js`) stays tiny and has no dependency: it is loaded by other sites.

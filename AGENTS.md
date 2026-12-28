@@ -27,6 +27,7 @@ Stats: privacy-friendly page-view analytics for the tdouillard.fr apps. App id: 
 - Default branch is `dev`: branch from `dev`, open PRs into `dev` (there is no `main`).
 - Conventional Commits, one topic per PR.
 - Every change users can notice adds a version at the top of `CHANGELOG.md` in the same commit or PR (feature = minor, fix = patch; docs, CI and internal changes need none) and sets it in `package.json` and `package-lock.json`.
+- Each new entry is also translated into `CHANGELOG.fr.md` and `CHANGELOG.de.md` in the same commit or PR: the same versions, dates and sections, the same number of items (the CI check reads them, and `npm test` checks them too).
 - No new dependency without a reason in the PR.
 - _Example first_: before building a new system, show one concrete example (interface / data entry / flow) and wait for approval.
 - _Mockups for anything visual_: one self-contained `mockups/<topic>/index.html`, under ~200 lines, no dependencies, tokens in

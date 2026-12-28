@@ -1,6 +1,6 @@
 {
   "name": "custom-web-analytics",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "description": "Privacy-friendly page-view analytics for the tdouillard.fr apps: a tiny tracker script and a sign-in-only dashboard.",
@@ -18,7 +18,7 @@
     "sites:sync": "node scripts/sites-sync.js"
   },
   "dependencies": {
-    "hub": "github:tdouillard/hub#semver:^0.4.1",
+    "hub": "github:tdouillard/hub#semver:^0.5.0",
     "shared-style-lib": "github:tdouillard/shared-style-lib#semver:^0.5.0"
   },
   "devDependencies": {
